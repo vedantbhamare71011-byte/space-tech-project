@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NADIR · Earth intelligence, from orbit to action</title>
+<meta name="claude:search" content="A dark, single-page marketing website for a satellite Earth-observation and analytics company. Visitors scroll a full-screen Earth hero, a glass solutions dashboard, a draggable orbit globe with live satellites, a radar versus optical comparison slider and a ground-movement map. Similar to a space-tech or remote-sensing startup landing page.">
+<meta name="description" content="Radar and spectral satellite data, turned into alerts your team can act on. Monitor ground movement, leaks, vegetation, water, floods and assets, day or night, through cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="loading">
+
+<!-- Preloader (Orbis) -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pl-top"><span class="label">NADIR / Earth intelligence</span><span class="label" id="plPct">000%</span></div>
+  <div>
+    <div class="pl-mid">Acquiring signal</div>
+    <div class="bar"><i id="plBar"></i></div>
+  </div>
+  <div class="pl-bot"><span class="label">Lat 00.000 · Lon 000.000</span><span class="label">Downlink · standby</span></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- Nav (Orbis gradient bar + Astro Lab glass button) -->
+<header class="nav" id="nav">
+  <a href="#top" class="logo"><span class="mark"></span>Nadir</a>
+  <ul>
+    <li><a href="#how">Platform</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#network">Network</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="right">
+    <a href="#contact" class="btn btn-glass">Request a demo</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO: Astro Lab Earth + Orbis bottom-left copy + TMinus + glass stats bar -->
+<section class="hero">
+  <div class="earth" role="img" aria-label="Earth from orbit with a glowing atmosphere"></div>
+  <div class="shade"></div>
+  <div class="copy">
+    <div class="col">
+      <div class="kicker label"><span class="dot-live"></span><span>Earth intelligence · from orbit to action</span></div>
+      <h1 class="h-hero split-words" data-split>See change on Earth before it becomes a crisis</h1>
+      <p class="body-l fade-up" style="max-width:560px">Radar and spectral satellite data, read by AI and checked by scientists, then delivered as alerts your team can act on. Day or night, through cloud.</p>
+      <div class="btns fade-up">
+        <a href="#contact" class="btn btn-frost">Request a demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+        <a href="#demo" class="btn btn-solar">Explore the data <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      </div>
+    </div>
+    <div class="tminus fade-up">
+      <span class="label">Next acquisition window</span>
+      <span class="clock live" id="tminus">T-00:00:00</span>
+      <span class="label">Pass over your area of interest</span>
+    </div>
+  </div>
+  <div class="glass-stats brackets fade-up">
+    <span class="bk"></span>
+    <div><span class="label">Imaging</span><span class="v">Day &amp; night</span></div>
+    <div><span class="label">Weather</span><span class="v">Through cloud</span></div>
+    <div><span class="label">Movement</span><span class="v">mm-scale</span></div>
+    <div><span class="label">Delivery</span><span class="v">Alert · API · Map</span></div>
+  </div>
+</section>
+
+<!-- TICKER (78-OPz logo ticker, filled with our sensor stack) -->
+<div class="ticker" aria-label="Sensor stack">
+  <div class="track">
+    <span class="item">X-band SAR</span><span class="item">C-band SAR</span><span class="item">L-band SAR</span><span class="item">InSAR time series</span><span class="item">Multispectral</span><span class="item">Hyperspectral</span><span class="item">Thermal infrared</span><span class="item">Tasking</span><span class="item">Archive</span><span class="item">REST API</span>
+    <span class="item">X-band SAR</span><span class="item">C-band SAR</span><span class="item">L-band SAR</span><span class="item">InSAR time series</span><span class="item">Multispectral</span><span class="item">Hyperspectral</span><span class="item">Thermal infrared</span><span class="item">Tasking</span><span class="item">Archive</span><span class="item">REST API</span>
+  </div>
+</div>
+
+<!-- 01 / THE PROBLEM — three questions (78-OPz cards) -->
+<section class="section" id="problem">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="left">
+        <div class="kicker label"><span class="num">01</span> / The questions that matter</div>
+        <h2 class="h-display split-words" data-split>Every threat comes down to three questions</h2>
+      </div>
+      <p class="note fade-up">Field crews can't be everywhere. Satellites pass over every site you own, on a schedule, and keep a record of what changed.</p>
+    </div>
+    <div class="triad">
+      <article class="inv-card fade-up"><div class="dots-bg"></div>
+        <span class="label">Detection</span>
+        <div class="q">What?</div>
+        <p class="body-s">A methane plume, a sinking embankment, a vehicle where none should be. We name the change, not just the pixels.</p>
+      </article>
+      <article class="inv-card fade-up"><div class="dots-bg"></div>
+        <span class="label">Location</span>
+        <div class="q">Where?</div>
+        <p class="body-s">Coordinates precise enough to send one crew to one spot, instead of walking a hundred kilometres of line.</p>
+      </article>
+      <article class="inv-card fade-up"><div class="dots-bg"></div>
+        <span class="label">Severity</span>
+        <div class="q">How big?</div>
+        <p class="body-s">Area, volume or rate of movement, ranked by risk, so the most urgent problem gets fixed first.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Orbis media panel: radar through cloud -->
+<section class="mpanel">
+  <div class="img" style="background-image:url('img/night-clouds.jpg')"></div>
+  <div class="shade"></div>
+  <div class="copy fade-up">
+    <div class="kicker label">Synthetic aperture radar</div>
+    <h2 class="h-display">Seen through cloud, read in the dark</h2>
+    <p class="body-l">Radar brings its own light. It images at night and straight through cloud, smoke and rain, so a storm never leaves you blind at the moment you most need to look.</p>
+    <div class="specs">
+      <div><span class="label">Bands</span><span class="value">X · C · L</span></div>
+      <div><span class="label">Light needed</span><span class="value">None</span></div>
+      <div><span class="label">Cloud cover</span><span class="value">Irrelevant</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 / HOW IT WORKS (Orbis hairline grid) -->
+<section class="section panel-bg" id="how">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="left">
+        <div class="kicker label"><span class="num">02</span> / How it works</div>
+        <h2 class="h-display split-words" data-split>From orbit to action in four steps</h2>
+      </div>
+      <p class="note fade-up">One pipeline, from the satellite pass to the work order. You see the result, not the processing.</p>
+    </div>
+    <div class="hairline-grid steps">
+      <div class="step fade-up">
+        <span class="n">STEP 01</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6"/><path d="M2 10h5v4H2zM17 10h5v4h-5zM12 15v4M8 22h8"/></svg></div>
+        <h3 class="h3">Satellites capture</h3>
+        <p class="body-s">Radar and optical sensors image your sites on every pass, building a record you can look back through.</p>
+      </div>
+      <div class="step fade-up">
+        <span class="n">STEP 02</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M7 3v6M15 9v6M10 15v6"/></svg></div>
+        <h3 class="h3">Data is processed</h3>
+        <p class="body-s">Raw scenes are calibrated, aligned and stacked into analysis-ready time series for each asset.</p>
+      </div>
+      <div class="step fade-up">
+        <span class="n">STEP 03</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></div>
+        <h3 class="h3">AI &amp; experts analyse</h3>
+        <p class="body-s">Models flag movement, leaks and change. Our scientists review what matters before it reaches you.</p>
+      </div>
+      <div class="step fade-up">
+        <span class="n">STEP 04</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 16.5v.5"/></svg></div>
+        <h3 class="h3">Alerts reach your team</h3>
+        <p class="body-s">Ranked alerts land in your dashboard, inbox or work-order system, with a map pin and a confidence score.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Echo wordmark (78-OPz CONNECT) -->
+<div class="echo" aria-hidden="true">
+  <div class="persp"></div>
+  <div class="words"><span class="w">Orbit → Action</span><span class="w">Orbit → Action</span><span class="w">Orbit → Action</span><span class="w">Orbit → Action</span></div>
+</div>
+
+<!-- 03 / SENSOR ADVANTAGE (split card) -->
+<section class="section" id="sensors">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="left">
+        <div class="kicker label"><span class="num">03</span> / Which sensor for which problem</div>
+        <h2 class="h-display split-words" data-split>Two ways of seeing, one answer</h2>
+      </div>
+      <p class="note fade-up">Radar measures shape and movement. Spectral imaging reads chemistry. Most problems need one; the hard ones need both.</p>
+    </div>
+    <div class="split">
+      <article class="inv-card fade-up"><div class="dots-bg"></div>
+        <span class="label">Radar · SAR &amp; InSAR</span>
+        <h3 class="h3" style="font-size:34px">Structure &amp; movement</h3>
+        <p class="body-s">An active microwave sensor. Comparing the radar signal between passes (InSAR) reveals ground and structure movement down to millimetres.</p>
+        <ul>
+          <li><span>Works at night, through cloud</span><span>Yes</span></li>
+          <li><span>Detects subsidence &amp; heave</span><span>mm / year</span></li>
+          <li><span>Sees ships, vehicles, floods</span><span>Any weather</span></li>
+          <li><span>Best for</span><span>Dams · rail · pipelines · mines</span></li>
+        </ul>
+      </article>
+      <article class="inv-card fade-up"><div class="dots-bg"></div>
+        <span class="label">Optical · multi &amp; hyperspectral</span>
+        <h3 class="h3" style="font-size:34px">Chemistry &amp; health</h3>
+        <p class="body-s">Imaging in many bands, including infrared, picks up the spectral fingerprints of gases, liquids, algae and stressed vegetation.</p>
+        <ul>
+          <li><span>Methane &amp; hydrocarbon signatures</span><span>Yes</span></li>
+          <li><span>Vegetation health &amp; encroachment</span><span>Per tree line</span></li>
+          <li><span>Water quality indicators</span><span>Algae · sediment</span></li>
+          <li><span>Best for</span><span>Utilities · water · farms · energy</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 04 / SOLUTIONS — Quantia transparent glass dashboard -->
+<section class="section panel-bg" id="solutions">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="left">
+        <div class="kicker label"><span class="num">04</span> / Solutions</div>
+        <h2 class="h-display split-words" data-split>Six things we watch for you</h2>
+      </div>
+      <p class="note fade-up">Pick a capability to see how it shows up in the dashboard. It cycles on its own; hover to pause.</p>
+    </div>
+    <div class="dash fade-up" id="dash">
+      <div class="dash-tabs" id="dashTabs"></div>
+      <div class="dash-view">
+        <div class="bg" id="dashBg"></div>
+        <div class="tint"></div>
+        <div class="glow"></div>
+        <div class="dash-ui">
+          <div class="dash-top glass">
+            <div class="crumbs"><span class="label">Workspace</span><span class="label" style="color:#fff" id="dashCrumb">Ground movement</span></div>
+            <div class="crumbs"><span class="dot-live"></span><span class="label live" id="dashUpd">Updated 00:00 UTC</span></div>
+          </div>
+          <div class="dash-map glass">
+            <canvas id="dashCanvas"></canvas>
+            <span class="label maplabel" id="dashMapLabel">AOI · 42 assets</span>
+            <div class="legend label" id="dashLegend"></div>
+          </div>
+          <div class="dash-side">
+            <div class="card glass">
+              <span class="label" id="dashSensor">Sensor · InSAR</span>
+              <h3 class="h3" id="dashTitle">Ground &amp; infrastructure deformation</h3>
+              <p class="body-s" id="dashDesc"></p>
+              <div class="spec-rows" id="dashSpecs"></div>
+            </div>
+            <div class="dash-alert glass">
+              <span class="pill" id="dashPill">ALERT</span>
+              <span class="body-s" id="dashAlert" style="color:#fff"></span>
+            </div>
+          </div>
+          <div class="dash-chart glass">
+            <div style="display:flex;justify-content:space-between"><span class="label" id="dashChartLabel">Trend · 12 months</span><span class="value live" id="dashChartVal">−4.2</span></div>
+            <svg viewBox="0 0 300 70" preserveAspectRatio="none"><path id="dashLine" d="" fill="none" stroke="url(#qgrad)" stroke-width="2"/><path id="dashArea" d="" fill="url(#qarea)"/><defs><linearGradient id="qgrad" x1="0" x2="1"><stop offset="0" stop-color="rgb(184,215,255)"/><stop offset="1" stop-color="rgb(218,198,255)"/></linearGradient><linearGradient id="qarea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgba(184,215,255,.28)"/><stop offset="1" stop-color="rgba(184,215,255,0)"/></linearGradient></defs></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Orbis media panel (right-aligned): object detection over a port -->
+<section class="mpanel right">
+  <div class="img" style="background-image:url('img/port.jpg')"></div>
+  <div class="shade"></div>
+  <div class="copy fade-up">
+    <div class="kicker label">Object detection</div>
+    <h2 class="h-display">Count what moves, pass after pass</h2>
+    <p class="body-l">Ships at berth, aircraft on aprons, trucks at a gate. Automated counts turn a busy scene into a number you can track over time.</p>
+    <a href="#contact" class="btn btn-solar" style="align-self:flex-start">Talk to us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+  </div>
+</section>
+
+<!-- 05 / INDUSTRIES (78-OPz hover-invert cards) -->
+<section class="section" id="industries">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="left">
+        <div class="kicker label"><span class="num">05</span> / Industries</div>
+        <h2 class="h-display split-words" data-split>Built for people who own the ground</h2>
+      </div>
+      <p class="note fade-up">Each industry gets its own risks, its own alerts and its own reports. Here is where we start.</p>
+    </div>
+    <div class="ind-grid">
+      <a class="inv-card fade-up" href="#contact"><div class="dots-bg"></div><span class="label">01</span><h3 class="h3">Oil, gas &amp; pipelines</h3><p class="body-s">Catch leaks, encroachment and ground movement along every kilometre of line.</p><div class="foot"><span class="label">Leaks · ROW</span><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M5 4h7v7"/></svg></span></div></a>
+      <a class="inv-card fade-up" href="#contact"><div class="dots-bg"></div><span class="label">02</span><h3 class="h3">Electric &amp; gas utilities</h3><p class="body-s">Find vegetation creeping toward lines before it trips a circuit or starts a fire.</p><div class="foot"><span class="label">Vegetation</span><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M5 4h7v7"/></svg></span></div></a>
+      <a class="inv-card fade-up" href="#contact"><div class="dots-bg"></div><span class="label">03</span><h3 class="h3">Water &amp; wastewater</h3><p class="body-s">Track algae, sediment and leaks across reservoirs and buried networks.</p><div class="foot"><span class="label">Quality · leaks</span><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M5 4h7v7"/></svg></span></div></a>
+      <a class="inv-card fade-up" href="#contact"><div class="dots-bg"></div><span class="label">04</span><h3 class="h3">Mining</h3><p class="body-s">Watch tailings dams, pit walls and reclaimed land for movement and seepage.</p><div class="foot"><span class="label">Tailings · slopes</span><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M5 4h7v7"/></svg></span></div></a>
+      <a class="inv-card fade-up" href="#contact"><div class="dots-bg"></div><span class="label">05</span><h3 class="h3">Civil infrastructure</h3><p class="body-s">Bridges, rail, tunnels, dams and ports, measured for settlement month after month.</p><div class="foot"><span class="label">InSAR</span><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M5 4h7v7"/></svg></span></div></a>
+      <a class="inv-card fade-up" href="#contact"><div class="dots-bg"></div><span class="label">06</span><h3 class="h3">Cities &amp; government</h3><p class="body-s">City-wide subsidence maps, building checks and a baseline for planning decisions.</p><div class="foot"><span class="label">Urban</span><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M5 4h7v7"/></svg></span></div></a>
+      <a class="inv-card fade-up" href="#contact"><div class="dots-bg"></div><span class="label">07</span><h3 class="h3">Agriculture &amp; forestry</h3><p class="body-s">Crop stress, biomass and invasive species, field by field and season by season.</p><div class="foot"><span class="label">Spectral</span><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M5 4h7v7"/></svg></span></div></a>
+      <a class="inv-card fade-up" href="#contact"><div class="dots-bg"></div><span class="label">08</span><h3 class="h3">Disaster response</h3><p class="body-s">Flood extent and damage maps within hours of a pass, whatever the weather.</p><div class="foot"><span class="label">Flood · damage</span><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M5 4h7v7"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 06 / NETWORK — Orbis Live panel with OrbitGlobe -->
+<section class="section panel-bg" id="network">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="left">
+        <div class="kicker label"><span class="num">06</span> / Tasking network</div>
+        <h2 class="h-display split-words" data-split>Five sensors overhead, right now</h2>
+      </div>
+      <p class="note fade-up">A live view of the orbits we task. Each swath is ground being imaged. Click a satellite to follow it.</p>
+    </div>
+    <div class="live-wrap fade-up">
+      <div class="globe-box">
+        <canvas id="globe"></canvas>
+        <div class="gl-tl"><span class="dot-live"></span><span class="label live">Constellation · live</span></div>
+        <div class="gl-bl label">Orbits illustrative · drag to rotate</div>
+      </div>
+      <aside class="live-list">
+        <div class="hd"><span class="label">Satellite</span><span class="label">Status</span></div>
+        <div id="satList"></div>
+        <div class="ft"><span class="label">UTC <span class="live" id="utc">00:00:00</span></span><span class="label">Ground stations · 4</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 07 / NUMBERS (Astro glass stats + 78-OPz metrics) -->
+<section class="section" style="padding-top:0;padding-bottom:0">
+  <div class="wrap">
+    <div class="nums">
+      <div class="fade-up"><span class="stat" data-count="24" data-suffix="/7">0</span><span class="label">Imaging, day and night</span></div>
+      <div class="fade-up"><span class="stat" data-count="10" data-suffix="+ yrs">0</span><span class="label">Of radar archive to look back through</span></div>
+      <div class="fade-up"><span class="stat" data-count="3">0</span><span class="label">Sensor families: SAR, InSAR, spectral</span></div>
+      <div class="fade-up"><span class="stat" data-count="1" data-suffix=" view">0</span><span class="label">For every asset you own</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 / INTERACTIVE DEMO: before/after (Orbis ResolutionCompare) + deformation map -->
+<section class="section" id="demo">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="left">
+        <div class="kicker label"><span class="num">07</span> / Try it</div>
+        <h2 class="h-display split-words" data-split>Drag the line. Hover the points.</h2>
+      </div>
+      <p class="note fade-up">Left: the same block seen by camera and by radar. Right: a movement map where every point is a measurement.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="compare fade-up" id="compare">
+        <div class="layer radar" style="background-image:url('img/city.jpg')"></div>
+        <div class="layer optical" id="cmpTop" style="background-image:url('img/city.jpg')"></div>
+        <div class="handle" id="cmpHandle"><div class="knob"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3L1 8l4 5M11 3l4 5-4 5"/></svg></div></div>
+        <span class="tag l label">Radar · simulated</span>
+        <span class="tag r label">Optical</span>
+        <span class="hint label">← Drag →</span>
+      </div>
+      <div class="defo fade-up" id="defo">
+        <div class="base" style="background-image:url('img/city.jpg')"></div>
+        <canvas id="defoCanvas"></canvas>
+        <div class="tl"><span class="label" style="color:#fff">InSAR · vertical movement</span><span class="label">Sample data · 12 months</span></div>
+        <div class="tip glass" id="defoTip"><span class="value" id="defoTipV"></span></div>
+        <div class="scale"><div class="grad"></div><div class="ticks label"><span>−10 mm/yr</span><span>Stable</span><span>+10 mm/yr</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Orbis People panel (right-aligned): experts in the loop -->
+<section class="mpanel right">
+  <div class="img" style="background-image:url('img/cleanroom.jpg')"></div>
+  <div class="shade"></div>
+  <div class="copy fade-up">
+    <div class="kicker label">Experts in the loop</div>
+    <h2 class="h-display">Scientists, not just software</h2>
+    <p class="body-l">Every model has blind spots. Remote-sensing scientists review flagged results, tune the analysis to your site and explain what an alert really means.</p>
+    <div class="people-list">
+      <div><span class="label">Review</span><p class="value">Human QA on alerts</p></div>
+      <div><span class="label">Tuning</span><p class="value">Per-site models</p></div>
+      <div><span class="label">Support</span><p class="value">A named analyst</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 / PLANS (78-OPz pricing, our gap: transparent packages) -->
+<section class="section" id="plans">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="left">
+        <div class="kicker label"><span class="num">08</span> / Plans</div>
+        <h2 class="h-display split-words" data-split>Start with one site. Scale to a network.</h2>
+      </div>
+      <p class="note fade-up">Clear packages, so you know what you are buying before the first call.</p>
+    </div>
+    <div class="plans">
+      <div class="plan fade-up">
+        <span class="label">Explore</span>
+        <div class="price">Pay per scene</div>
+        <p class="body-s">For teams testing satellite data on a single question.</p>
+        <ul><li>Archive search and download</li><li>Analysis-ready products</li><li>API access</li></ul>
+        <a href="#contact" class="btn btn-outline">Browse the archive</a>
+      </div>
+      <div class="plan hl fade-up">
+        <span class="label">Monitor · most chosen</span>
+        <div class="price">Annual monitoring</div>
+        <p class="body-s">Continuous watch over your assets, with alerts and reports.</p>
+        <ul><li>Scheduled tasking over your sites</li><li>AI detection with expert review</li><li>Dashboard, alerts and work-order hooks</li></ul>
+        <a href="#contact" class="btn btn-frost">Start a pilot</a>
+      </div>
+      <div class="plan fade-up">
+        <span class="label">Mission</span>
+        <div class="price">Custom</div>
+        <p class="body-s">For national networks, agencies and multi-country operators.</p>
+        <ul><li>Dedicated tasking priority</li><li>Custom models and integrations</li><li>On-site analyst support</li></ul>
+        <a href="#contact" class="btn btn-outline">Talk to an expert</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 / FAQ (Orbis Question / 78-OPz FAQ item) -->
+<section class="section panel-bg" id="faq">
+  <div class="center-head">
+    <div class="kicker label"><span class="num">09</span> / Common questions</div>
+    <h2 class="h-display split-words" data-split>Answers before you ask</h2>
+  </div>
+  <div class="faq">
+    <div class="qa fade-up"><button>What is SAR, and why does it matter?<span class="pm"></span></button><div class="ans"><div><p>Synthetic aperture radar is an active sensor: it sends out microwaves and records the echo. Because it supplies its own illumination, it works at night and through cloud, which optical cameras cannot do.</p></div></div></div>
+    <div class="qa fade-up"><button>How can a satellite measure millimetres of movement?<span class="pm"></span></button><div class="ans"><div><p>InSAR compares the phase of the radar signal between two or more passes over the same place. Tiny shifts in distance show up as phase changes, which we convert into movement along the satellite's line of sight, then into vertical and horizontal motion.</p></div></div></div>
+    <div class="qa fade-up"><button>How often can you look at my site?<span class="pm"></span></button><div class="ans"><div><p>That depends on the satellites tasked and your plan. Revisit is how often a sensor can image the same spot; combining several sensors shortens the gap between looks.</p></div></div></div>
+    <div class="qa fade-up"><button>Can I look back in time?<span class="pm"></span></button><div class="ans"><div><p>Yes. Public radar archives go back more than a decade, so we can often show how a site behaved before you started monitoring it.</p></div></div></div>
+    <div class="qa fade-up"><button>What do I actually receive?<span class="pm"></span></button><div class="ans"><div><p>A dashboard with maps and alerts, scheduled reports, and the underlying data through an API or as files (for example GeoTIFF). Alerts can feed straight into your work-order system.</p></div></div></div>
+    <div class="qa fade-up"><button>What are the limits?<span class="pm"></span></button><div class="ans"><div><p>Radar struggles on fast-changing surfaces such as dense forest or open water, and it measures movement along its viewing direction. We tell you where the method is reliable and where it is not before you commit.</p></div></div></div>
+  </div>
+</section>
+
+<!-- 11 / INSIGHTS (Astro Lab research-paper list) -->
+<section class="section" id="insights">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="left">
+        <div class="kicker label"><span class="num">10</span> / Field notes</div>
+        <h2 class="h-display split-words" data-split>Notes from orbit</h2>
+      </div>
+      <a href="#" class="btn btn-outline fade-up" style="justify-self:end">All articles</a>
+    </div>
+    <div class="posts">
+      <a class="post fade-up" href="#"><span class="label date">Explainer</span><h3 class="h3">Radar or optical? A one-page guide to choosing a sensor</h3><span class="label cat">5 min read</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
+      <a class="post fade-up" href="#"><span class="label date">Method</span><h3 class="h3">What coherence tells you about an InSAR point</h3><span class="label cat">7 min read</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
+      <a class="post fade-up" href="#"><span class="label date">Glossary</span><h3 class="h3">SLC, GRD, ORT: radar product levels in plain words</h3><span class="label cat">4 min read</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 12 / CTA + CONTACT (Astro CTA image + 78-OPz form) -->
+<section class="cta" id="contact">
+  <div class="img"></div>
+  <div class="shade"></div>
+  <div class="inner wrap">
+    <div class="left fade-up">
+      <div class="kicker label"><span class="num">11</span> / Start the conversation</div>
+      <h2 class="h-hero" style="font-size:clamp(40px,5vw,72px)">Bring us your hardest monitoring problem</h2>
+      <p class="body-l" style="max-width:520px">Tell us what you need to watch and where. We will show you what the data can and cannot see at your site, before you spend anything.</p>
+      <div>
+        <span class="label">Field notes, monthly</span>
+        <form class="news" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed';">
+          <input type="email" placeholder="you@company.com" required aria-label="Email for newsletter">
+          <button class="btn btn-frost" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <form class="form glass fade-up" id="contactForm">
+      <span class="label">Request a demo</span>
+      <div class="row2"><input placeholder="Name" required aria-label="Name"><input type="email" placeholder="Work email" required aria-label="Work email"></div>
+      <div class="row2"><input placeholder="Company" aria-label="Company">
+        <select aria-label="Industry"><option>Industry</option><option>Oil, gas &amp; pipelines</option><option>Utilities</option><option>Water</option><option>Mining</option><option>Civil infrastructure</option><option>Cities &amp; government</option><option>Agriculture &amp; forestry</option><option>Disaster response</option></select></div>
+      <textarea placeholder="What do you need to monitor, and where?" aria-label="Message"></textarea>
+      <button class="btn btn-frost" type="submit" style="justify-content:center">Request a demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+      <span class="sent label">Thanks. We will be in touch within one working day.</span>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER (Orbis + 78-OPz giant wordmark) -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="mark"></span>Nadir</a>
+        <p class="body-s" style="margin-top:16px;max-width:320px">Earth intelligence, from orbit to action.</p>
+      </div>
+      <div><span class="label">Platform</span><ul><li><a href="#how">How it works</a></li><li><a href="#sensors">Technology</a></li><li><a href="#demo">Data products</a></li><li><a href="#network">Tasking</a></li></ul></div>
+      <div><span class="label">Solutions</span><ul><li><a href="#solutions">Ground movement</a></li><li><a href="#solutions">Leaks &amp; emissions</a></li><li><a href="#solutions">Vegetation</a></li><li><a href="#solutions">Flood &amp; damage</a></li></ul></div>
+      <div><span class="label">Company</span><ul><li><a href="#">About</a></li><li><a href="#insights">Insights</a></li><li><a href="#">Careers</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-bar">
+      <span class="label">Nadir © 2026</span>
+      <span><a class="label" href="#">Privacy</a><a class="label" href="#">Terms</a><a class="label" href="#contact">Contact</a></span>
+    </div>
+  </div>
+  <div class="giant" aria-hidden="true">Nadir</div>
+</footer>
+
+<script src="js/landmask.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
